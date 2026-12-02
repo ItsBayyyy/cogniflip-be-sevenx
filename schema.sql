@@ -1,10 +1,8 @@
-DROP TABLE IF EXISTS otps CASCADE;
-DROP TABLE IF EXISTS transcripts CASCADE;
-DROP TABLE IF EXISTS sessions CASCADE;
-DROP TABLE IF EXISTS users CASCADE;
+-- Idempotent: safe to run on every deploy (scripts/init_db.py). It never drops
+-- data; to wipe a database, drop the four tables by hand first.
 
 -- Tabel Users
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email TEXT UNIQUE NOT NULL,
     password_hash TEXT NOT NULL,
@@ -15,7 +13,7 @@ CREATE TABLE users (
 );
 
 -- Tabel Sessions
-CREATE TABLE sessions (
+CREATE TABLE IF NOT EXISTS sessions (
     session_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     topic TEXT NOT NULL,
@@ -29,7 +27,7 @@ CREATE TABLE sessions (
 );
 
 -- Tabel Transcripts
-CREATE TABLE transcripts (
+CREATE TABLE IF NOT EXISTS transcripts (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     session_id UUID NOT NULL REFERENCES sessions(session_id) ON DELETE CASCADE,
     role TEXT NOT NULL,
@@ -38,7 +36,7 @@ CREATE TABLE transcripts (
 );
 
 -- Tabel OTPs
-CREATE TABLE otps (
+CREATE TABLE IF NOT EXISTS otps (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     email TEXT NOT NULL,
     otp_digest CHAR(64) NOT NULL,
@@ -50,7 +48,7 @@ CREATE TABLE otps (
 );
 
 -- Index untuk mempercepat query select_by_eq
-CREATE INDEX idx_sessions_user_id ON sessions(user_id);
-CREATE INDEX idx_transcripts_session_id ON transcripts(session_id);
-CREATE INDEX idx_otps_email_purpose_created
+CREATE INDEX IF NOT EXISTS idx_sessions_user_id ON sessions(user_id);
+CREATE INDEX IF NOT EXISTS idx_transcripts_session_id ON transcripts(session_id);
+CREATE INDEX IF NOT EXISTS idx_otps_email_purpose_created
     ON otps(email, purpose, created_at DESC);

@@ -51,6 +51,17 @@ Cogniflip adalah *backend* API berbasis *async-first* yang dibangun dengan **Fas
    Gunakan secret manager pada production; jangan menyalin nilai dari contoh atau Git history.
    Isi `FALLBACK_ENCRYPTION_KEY` jika encrypted SQLite fallback digunakan.
 
+## Inisialisasi Database
+
+Buat tabel (idempotent, tidak pernah menghapus data). Di Railway ini berjalan otomatis sebagai *pre-deploy command* (`railway.json`).
+
+```bash
+python scripts/init_db.py            # memakai $DATABASE_URL
+python scripts/init_db.py "<url>"    # atau URL eksplisit
+```
+
+`REDIS_URL` dipakai untuk kunci giliran per sesi dan rate limit; tanpa Redis keduanya disimpan di memori proses.
+
 ## Menjalankan Server
 
 Gunakan Uvicorn untuk menjalankan aplikasi dalam mode *development*:
