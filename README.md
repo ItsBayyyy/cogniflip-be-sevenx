@@ -5,7 +5,7 @@ Cogniflip adalah *backend* API berbasis *async-first* yang dibangun dengan **Fas
 ## Fitur Utama
 
 ### Sistem Multi-Agen (Dual AI)
-* **Student Agent:** Menggunakan model `openai/gpt-oss-20b` via **Groq** untuk respons super cepat. Menggunakan antarmuka *Server-Sent Events* (SSE) untuk mengalirkan (*stream*) teks secara *real-time* ke klien.
+* **Student Agent:** Menggunakan model `openai/gpt-oss-20b` (membalas dalam Bahasa Indonesia) via **Groq** untuk respons super cepat. Menggunakan antarmuka *Server-Sent Events* (SSE) untuk mengalirkan (*stream*) teks secara *real-time* ke klien.
 * **Professor Agent:** Menggunakan model `openai/gpt-oss-120b`. Memanfaatkan format `json_object` dan `temperature=0.0` murni untuk memberikan evaluasi logis dari sesi obrolan tanpa risiko halusinasi format.
 
 ### Ketahanan Tingkat Enterprise (SRE Best Practices)
@@ -31,8 +31,8 @@ Cogniflip adalah *backend* API berbasis *async-first* yang dibangun dengan **Fas
 
 1. **Clone repository ini:**
    ```bash
-   git clone https://github.com/username/takara-backend.git
-   cd takara-backend
+   git clone https://github.com/ItsBayyyy/cogniflip-be-sevenx.git
+   cd cogniflip-be-sevenx
    ```
 
 2. **Buat Virtual Environment & Install Dependencies:**
@@ -76,13 +76,13 @@ Jika berhasil, Anda akan melihat log asinkronus yang menunjukkan proses percobaa
 
 ## Deploy ke Render
 
-1. Push direktori `takara-backend` sebagai repository tersendiri (mis. `takara-be`).
+1. Push direktori backend sebagai repository tersendiri (mis. `cogniflip-be-sevenx`). Untuk Railway, `railway.json` sudah tersedia.
 2. Di Render: **New → Blueprint Instance**, pilih repo tersebut. Render membaca `render.yaml` (build: `pip install -r requirements.txt`, start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/api/v1/health`).
 3. Isi variabel bertanda `sync: false` saat instance dibuat: `GROQ_API_KEY`, `DATABASE_URL`, `JWT_SECRET`, `OTP_PEPPER`, `FALLBACK_ENCRYPTION_KEY`, dan `CORS_ORIGINS` (isi dengan domain Vercel frontend setelah deploy pertama).
 4. Variabel opsional (`REDIS_URL`, `SMTP_*`, `RESEND_API_KEY`, `BREVO_API_KEY`, `TRUSTED_PROXY_IPS`) ditambahkan lewat dashboard bila dipakai. Tanpa `REDIS_URL`, rate-limit dan turn-guard memakai fallback in-memory — valid untuk satu instance.
 5. Verifikasi: `curl https://<service>.onrender.com/api/v1/health` mengembalikan `{"status":"healthy",...}`.
 
-Alternatif monorepo: jika seluruh folder `takara/` berada dalam satu repo, jangan pakai Blueprint — buat **Web Service** manual dengan *Root Directory* `takara-backend` serta build/start command yang sama seperti di atas.
+Alternatif monorepo: jika backend berada dalam repo gabungan, jangan pakai Blueprint — buat **Web Service** manual dengan *Root Directory* folder backend serta build/start command yang sama seperti di atas.
 
 ## Struktur Direktori Utama
 
