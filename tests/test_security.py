@@ -147,6 +147,43 @@ def test_untrusted_client_cannot_spoof_forwarded_for():
     assert get_real_ip(request) == "198.51.100.10"
 
 
+def _bff_request(headers):
+    return Request(
+        {
+            "type": "http",
+            "method": "GET",
+            "path": "/",
+            "headers": [(k.encode(), v.encode()) for k, v in headers.items()],
+            "client": ("198.51.100.10", 12345),
+            "server": ("testserver", 80),
+            "scheme": "http",
+            "query_string": b"",
+        }
+    )
+
+
+def test_bff_forwarded_client_ip_is_used_with_the_shared_secret(monkeypatch):
+    monkeypatch.setenv("BFF_SHARED_SECRET", "s3cret-value")
+    request = _bff_request({"x-bff-secret": "s3cret-value", "x-client-ip": "203.0.113.7"})
+    assert get_real_ip(request) == "203.0.113.7"
+
+
+@pytest.mark.parametrize("headers", [
+    {"x-bff-secret": "wrong", "x-client-ip": "203.0.113.7"},
+    {"x-client-ip": "203.0.113.7"},
+    {"x-bff-secret": "s3cret-value", "x-client-ip": "not-an-ip"},
+])
+def test_bff_client_ip_is_ignored_without_a_valid_secret_and_ip(monkeypatch, headers):
+    monkeypatch.setenv("BFF_SHARED_SECRET", "s3cret-value")
+    assert get_real_ip(_bff_request(headers)) == "198.51.100.10"
+
+
+def test_bff_client_ip_is_ignored_when_no_secret_is_configured(monkeypatch):
+    monkeypatch.delenv("BFF_SHARED_SECRET", raising=False)
+    request = _bff_request({"x-bff-secret": "", "x-client-ip": "203.0.113.7"})
+    assert get_real_ip(request) == "198.51.100.10"
+
+
 def test_client_role_is_not_part_of_message_contract():
     with pytest.raises(ValidationError):
         MessageRequest.model_validate(

@@ -90,7 +90,7 @@ Jika berhasil, Anda akan melihat log asinkronus yang menunjukkan proses percobaa
 1. Push direktori backend sebagai repository tersendiri (mis. `cogniflip-be-sevenx`). Untuk Railway, `railway.json` sudah tersedia.
 2. Di Render: **New → Blueprint Instance**, pilih repo tersebut. Render membaca `render.yaml` (build: `pip install -r requirements.txt`, start: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check `/api/v1/health`).
 3. Isi variabel bertanda `sync: false` saat instance dibuat: `GROQ_API_KEY`, `DATABASE_URL`, `JWT_SECRET`, `OTP_PEPPER`, `FALLBACK_ENCRYPTION_KEY`, dan `CORS_ORIGINS` (isi dengan domain Vercel frontend setelah deploy pertama).
-4. Variabel opsional (`REDIS_URL`, `SMTP_*`, `RESEND_API_KEY`, `BREVO_API_KEY`, `TRUSTED_PROXY_IPS`) ditambahkan lewat dashboard bila dipakai. Tanpa `REDIS_URL`, rate-limit dan turn-guard memakai fallback in-memory — valid untuk satu instance.
+4. Variabel opsional (`REDIS_URL`, `SMTP_*`, `RESEND_API_KEY`, `BREVO_API_KEY`, `TRUSTED_PROXY_IPS`, `BFF_SHARED_SECRET`) ditambahkan lewat dashboard bila dipakai. Tanpa `REDIS_URL`, rate-limit dan turn-guard memakai fallback in-memory — valid untuk satu instance. `BFF_SHARED_SECRET` (nilai yang sama di Vercel) membuat rate limit dihitung per pengunjung; tanpa itu semua pengunjung yang lewat BFF berbagi satu kuota.
 5. Verifikasi: `curl https://<service>.onrender.com/api/v1/health` mengembalikan `{"status":"healthy",...}`.
 
 Alternatif monorepo: jika backend berada dalam repo gabungan, jangan pakai Blueprint — buat **Web Service** manual dengan *Root Directory* folder backend serta build/start command yang sama seperti di atas.
