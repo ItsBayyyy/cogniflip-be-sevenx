@@ -5,7 +5,7 @@ from typing import Literal
 PersonaType = Literal["friendly", "strict", "socratic", "comedian", "nain"]
 
 class SessionStartRequest(BaseModel):
-    topic: str = Field(..., min_length=3, max_length=300, description="Topik yang dibicarakan.")
+    topic: str = Field(..., min_length=3, max_length=500, description="Topik yang dibicarakan.")
     persona: PersonaType = Field(default="friendly", description="Persona AI murid.")
 
     @field_validator("topic")
