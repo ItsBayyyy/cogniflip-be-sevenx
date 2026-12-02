@@ -59,7 +59,11 @@ async def start_session(
 ):
     return await service.create_session(user_id=current_user_id, topic=payload.topic, persona=payload.persona)
 
-@router.get("/", response_model=List[SessionResponse])
+# The Next.js BFF strips trailing slashes, so the list must answer at
+# /sessions too; otherwise FastAPI 307-redirects to /sessions/ and the browser
+# cannot follow that redirect through the BFF.
+@router.get("", response_model=List[SessionResponse])
+@router.get("/", response_model=List[SessionResponse], include_in_schema=False)
 async def get_all_sessions(
     service: SessionService = Depends(get_session_service),
     current_user_id: str = Depends(get_current_user)

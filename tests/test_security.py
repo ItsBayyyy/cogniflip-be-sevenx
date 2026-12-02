@@ -147,6 +147,17 @@ def test_untrusted_client_cannot_spoof_forwarded_for():
     assert get_real_ip(request) == "198.51.100.10"
 
 
+def test_session_list_answers_without_trailing_slash():
+    # The BFF forwards /sessions (no slash); a redirect here broke the Reports page.
+    from app.main import app
+
+    get_paths = {
+        route.path for route in app.routes
+        if "GET" in getattr(route, "methods", set())
+    }
+    assert {"/api/v1/sessions", "/api/v1/sessions/"} <= get_paths
+
+
 def _bff_request(headers):
     return Request(
         {
