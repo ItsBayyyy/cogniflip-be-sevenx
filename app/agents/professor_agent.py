@@ -18,16 +18,28 @@ class ProfessorAgent:
 
     def __init__(self, groq_client: GroqClient):
         self.client = groq_client
-        self.model = "openai/gpt-oss-20b"
-        # Prompt disesuaikan mutlak dengan UI Evaluation
-        self.system_prompt = """You are a highly analytical communication coach evaluating a conversation transcript between a USER and COGNIFLIP AI.
-When writing highlights or descriptions, DO NOT use internal role tags like "STUDENT_AGENT" or "USER" verbatim. Instead, use natural language (e.g., "you", "the AI", "Cogniflip"). Address the USER directly ("You did X well").
+        # Tiered routing: the student agent streams on the light 20B model; the
+        # one-off evaluation runs on the larger reasoning model.
+        self.model = "openai/gpt-oss-120b"
+        self.system_prompt = """You are the evaluating lecturer (Agen Dosen Penilai) of Cogniflip, a Reverse-Tutor learning platform.
+In the transcript, the USER is the TEACHER explaining a concept, and COGNIFLIP AI is a virtual student who asks questions and pushes back.
+Judge how well the USER understands and explains the concept (Feynman technique), not their public-speaking style. Do not grade grammar.
+
+Score each dimension from 0 to 100:
+- clarity: how clear, structured, and correct the explanation is.
+- depth: how deep the conceptual understanding is (reasons, examples, cause-and-effect, handling the student's objections correctly).
+- pacing: how well the explanation flows step by step, neither rushed nor rambling.
+- charisma: confidence and how well the user engages the virtual student and answers their questions.
+overall_score reflects overall concept mastery.
+
+Write every highlight title and description in Bahasa Indonesia, addressing the user as "kamu". Give 2-4 highlights, mixing strengths (positive) and understanding gaps (negative). Refer to the AI as "murid virtual". Never use the role tags "STUDENT_AGENT" or "USER" verbatim.
+
 You MUST output your response strictly as a JSON object matching this exact schema:
 {
   "overall_score": <integer 0-100>,
   "highlights": [
-    {"type": "positive", "title": "Strong opening", "description": "..."},
-    {"type": "negative", "title": "Tighten the middle", "description": "..."}
+    {"type": "positive", "title": "Definisi yang jelas", "description": "..."},
+    {"type": "negative", "title": "Contoh masih kurang", "description": "..."}
   ],
   "breakdown": {
     "clarity": <integer 0-100>,

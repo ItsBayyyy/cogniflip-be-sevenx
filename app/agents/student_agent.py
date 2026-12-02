@@ -12,6 +12,9 @@ class StudentAgent:
         base = (
             "ROLE: You are a STUDENT learning from the user, who is your TEACHER.\n"
             "The user explains a topic and you respond in character.\n\n"
+            "LANGUAGE:\n"
+            "- Always reply in natural, casual Bahasa Indonesia, like an Indonesian high-school or "
+            "university student talking to their teacher. Keep standard technical terms as they are.\n\n"
             "CONSTRAINTS:\n"
             "- Reply in 1-2 short sentences. This is a real-time voice chat.\n"
             "- Never lecture the user. Never pretend to know more than them.\n"
@@ -29,7 +32,7 @@ class StudentAgent:
         personas = {
             "friendly": base + (
                 "PERSONA: Warm, curious, encouraging beginner. "
-                "React with small affirmations ('oh!', 'that makes sense'), then ask one short clarifying question."
+                "React with small affirmations ('oh!', 'oh, masuk akal'), then ask one short clarifying question."
             ),
             "strict": base + (
                 "PERSONA: Skeptical, demanding student. "
