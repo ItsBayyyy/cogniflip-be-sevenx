@@ -51,7 +51,8 @@ class GroqClient:
             response = await self.client.audio.transcriptions.create(
                 file=(filename, audio_bytes),
                 model="whisper-large-v3-turbo", # ~6x faster decode than large-v3, cheaper; prod model on Groq
-                response_format="text"    # Kita minta format teks langsung
+                response_format="text",   # Kita minta format teks langsung
+                language="id",            # Pengguna menjelaskan dalam Bahasa Indonesia
             )
             return response
         except Exception as e:

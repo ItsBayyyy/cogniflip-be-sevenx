@@ -5,7 +5,7 @@ from app.core.speech_text import normalize_assistant_speech
 
 
 class EdgeTTSClient:
-    def __init__(self, voice: str = "en-US-AvaMultilingualNeural"):
+    def __init__(self, voice: str = "id-ID-GadisNeural"):
         self.voice = voice
 
     async def text_to_speech(self, text: str) -> bytes:

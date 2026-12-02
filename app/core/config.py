@@ -6,7 +6,7 @@ class Settings(BaseSettings):
     VERSION: str = "1.0.0"
 
     GROQ_API_KEY: str
-    EDGE_TTS_VOICE: str = "en-US-AvaMultilingualNeural"
+    EDGE_TTS_VOICE: str = "id-ID-GadisNeural"
     
     DATABASE_URL: str
     JWT_SECRET: str = Field(min_length=43)
@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     FALLBACK_ENCRYPTION_KEY: str = ""
     REDIS_URL: str = ""
     TRUSTED_PROXY_IPS: str = ""
-    CORS_ORIGINS: str = "https://takara-demo.vercel.app,http://localhost:3000"
+    CORS_ORIGINS: str = "https://cogniflip-vcc-frontend.vercel.app,http://localhost:3000"
     DEMO_LOGIN_ENABLED: bool = False
     
     SMTP_HOST: str = "smtp.gmail.com"
